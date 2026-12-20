@@ -316,8 +316,8 @@
       "mutex 9.2 s (2,097 tok), train 8.1 s PASS, count 7.2 s PASS, long28k 11.3 s: ≈225 tok/s decode (thinking on), 191 after 28K; prefill 2,757 tok/s"
      ],
      [
-      "Hostility test, held-out 1,175 (Dec 11)",
-      "Dev pair only: kappa 0.28 (always thinks; 10 comments per request)"
+      "Hostility test, held-out 1,175, 1 seed, thinking on (Dec 20)",
+      "Kappa 0.39, F1 0.50, precision 0.37, 18.4% false flags, 273 s per 100 (10 comments per request; it always thinks); dev pair 0.28"
      ]
     ],
     "vram": [
@@ -339,7 +339,8 @@
     "Only 4 of 64 experts run per token, so it computes like a ~2B model, but all 12.65 GiB still sit in VRAM.",
     "Only 10 of 40 layers keep a growing cache, each adding ≈1 KiB per token: 32K costs about a third of a GiB, so long context is cheap here.",
     "The file ships temperature 0.1, top-k 50 and repeat penalty 1.05, and llama.cpp applies them by default. A client that sends its own sampling overrides them.",
-    "The fastest decoder of the local models on bench-prompts (≈225 tok/s), though it thinks on every answer: 4,000-plus thinking characters even on the train problem."
+    "The fastest decoder of the local models on bench-prompts (≈225 tok/s), though it thinks on every answer: 4,000-plus thinking characters even on the train problem.",
+    "Fast but a poor labeler: on the hostility test it flagged 18.4% of innocent comments (kappa 0.39), so its speed suits the genre button, not judgment tasks."
    ],
    "flag": "🇺🇸",
    "country": "United States",
@@ -423,8 +424,8 @@
       "11,788 cached, 93–96% hits short, 84% long (IQ2_XS); 9,418 (IQ3_XXS)"
      ],
      [
-      "Hostility test, held-out 1,175 (Dec 11)",
-      "Kappa 0.69, F1 0.73, 53 s per 100 comments"
+      "Hostility test, held-out 1,175, 3 seeds",
+      "IQ2_XS (Dec 11): kappa 0.68, F1 0.72, 53 s per 100. IQ3_XXS (Dec 20): kappa 0.68, F1 0.72, precision 0.81, recall 0.65, 2.2% false flags (the fewest here), 55 s per 100; the two quants label alike"
      ]
     ],
     "vram": [
@@ -520,6 +521,10 @@
      [
       "Prompts",
       "About 1,900 tok/s"
+     ],
+     [
+      "Long prompt (bench-prompts, Dec 20)",
+      "21.7 s for 33,396 tokens in its tokenizer (the 28.6K test), ≈1,750 tok/s reading; mutex 3.2 s, train 6.9 s PASS, count 5.1 s PASS, ≈78 tok/s out"
      ],
      [
       "Genre lookup",
